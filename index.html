@@ -27,11 +27,16 @@
               'spin-slow': 'spin 12s linear infinite',
               'reverse-spin': 'reverse-spin 8s linear infinite',
               'pulse-soft': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+              'scroll-vertical': 'scroll-vertical 40s linear infinite',
             },
             keyframes: {
               'reverse-spin': {
                 from: { transform: 'rotate(360deg)' },
                 to: { transform: 'rotate(0deg)' },
+              },
+              'scroll-vertical': {
+                from: { transform: 'translateY(0)' },
+                to: { transform: 'translateY(-50%)' },
               }
             }
           }
