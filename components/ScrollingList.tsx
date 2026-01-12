@@ -29,12 +29,12 @@ const ScrollingList: React.FC = () => {
         {[...Array(2)].map((_, listIndex) => (
           <div key={listIndex} className="pb-4">
             {itemList.map((item, index) => (
-              <div key={`${listIndex}-${index}`} className="py-2 px-4 font-inter text-[10px] text-kai-muted/70 leading-snug">
-                <span className="text-kai-text/80">• {item.issue}</span>
+              <div key={`${listIndex}-${index}`} className="py-3 px-10 font-inter text-sm text-kai-text leading-snug tracking-wide">
+                <span className="text-white opacity-95 font-medium shadow-black drop-shadow-md">• {item.issue}</span>
                 {item.solution && (
                   <>
-                    <span className="mx-1 text-kai-muted">→</span>
-                    <span className="text-kai-text/90 font-medium">{item.solution}</span>
+                    <span className="mx-2 text-kai-accent opacity-100 font-bold">→</span>
+                    <span className="text-white font-semibold drop-shadow-md">{item.solution}</span>
                   </>
                 )}
               </div>

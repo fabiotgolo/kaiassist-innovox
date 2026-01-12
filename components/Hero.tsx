@@ -73,36 +73,26 @@ const Hero: React.FC = () => {
 
               {/* Dashboard Content Mockup */}
               <div className="relative w-full h-full bg-[#0d1610]">
-                {/* Background Scrolling List - Absolute position behind widgets */}
-                <div className="absolute inset-0 z-0 opacity-40">
+                {/* 1. Chart Background - Moved to background, low opacity */}
+                <div className="absolute bottom-0 left-0 w-full h-48 px-10 pb-10 flex items-end gap-2 opacity-20 pointer-events-none">
+                  <div className="w-1/5 h-[40%] bg-kai-accent/40 rounded-t"></div>
+                  <div className="w-1/5 h-[70%] bg-kai-accent/60 rounded-t"></div>
+                  <div className="w-1/5 h-[50%] bg-kai-accent/50 rounded-t"></div>
+                  <div className="w-1/5 h-[90%] bg-kai-accent rounded-t"></div>
+                  <div className="w-1/5 h-[65%] bg-kai-accent/70 rounded-t"></div>
+                </div>
+
+                {/* 2. Scrolling List - Foreground of the chart, Main Content */}
+                <div className="absolute inset-0 z-10">
                   <ScrollingList />
                 </div>
 
-                <div className="absolute inset-0 flex flex-col p-6 lg:p-10 bg-gradient-to-t from-kai-dark via-transparent to-transparent pointer-events-none z-10">
-                  {/* Floating UI Elements constructed with Tailwind */}
-                  <div className="self-end bg-kai-card/90 backdrop-blur-md p-4 rounded-lg border border-kai-accent/20 mb-4 w-64 shadow-lg transform translate-x-4 animate-pulse">
-                    <div className="h-2 w-20 bg-kai-accent rounded mb-2"></div>
-                    <div className="h-2 w-full bg-white/10 rounded"></div>
-                    <div className="h-2 w-4/5 bg-white/10 rounded mt-1"></div>
-                  </div>
-
-                  <div className="flex gap-4 mt-auto">
-                    <div className="flex-1 bg-kai-card/80 backdrop-blur border border-white/5 p-4 rounded-lg h-32 flex items-end">
-                      <div className="w-full flex items-end gap-1 h-full">
-                        <div className="w-1/5 h-[40%] bg-kai-accent/40 rounded-t"></div>
-                        <div className="w-1/5 h-[70%] bg-kai-accent/60 rounded-t"></div>
-                        <div className="w-1/5 h-[50%] bg-kai-accent/50 rounded-t"></div>
-                        <div className="w-1/5 h-[90%] bg-kai-accent rounded-t"></div>
-                        <div className="w-1/5 h-[65%] bg-kai-accent/70 rounded-t"></div>
-                      </div>
-                    </div>
-                    <div className="w-1/3 bg-kai-card/80 backdrop-blur border border-white/5 p-4 rounded-lg h-32 relative overflow-hidden">
-                      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-kai-accent/20 to-transparent"></div>
-                      <div className="relative z-10 text-center flex flex-col justify-center h-full">
-                        <span className="text-3xl font-bold text-white">98%</span>
-                        <span className="text-xs text-kai-muted uppercase">Efficiency</span>
-                      </div>
-                    </div>
+                {/* 3. Floating Widget - Top Right Only */}
+                <div className="absolute inset-0 flex flex-col p-6 lg:p-10 bg-gradient-to-t from-kai-dark via-transparent to-transparent pointer-events-none z-20 opacity-80">
+                  <div className="self-end bg-kai-card/90 backdrop-blur-md p-3 rounded-lg border border-kai-accent/20 mb-4 w-56 shadow-lg transform translate-x-2 animate-pulse">
+                    <div className="h-1.5 w-20 bg-kai-accent rounded mb-1.5"></div>
+                    <div className="h-1.5 w-full bg-white/10 rounded"></div>
+                    <div className="h-1.5 w-4/5 bg-white/10 rounded mt-1"></div>
                   </div>
                 </div>
               </div>
