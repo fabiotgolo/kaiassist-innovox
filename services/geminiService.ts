@@ -22,10 +22,18 @@ export const sendMessageToKai = async (message: string): Promise<string> => {
         Responda em Português do Brasil. Mantenha as respostas concisas e orientadas à produtividade.`,
       }
     });
-    
+
     return response.text || "Desculpe, não consegui processar sua solicitação no momento.";
-  } catch (error) {
+  } catch (error: any) {
     console.error("Erro ao comunicar com KaiAssist:", error);
-    return "Ocorreu um erro ao conectar com o serviço. Verifique sua conexão e tente novamente.";
+
+    // Check for specific error types if needed, or just log the message
+    if (error.message?.includes('API_KEY')) {
+      console.error("VERIFIQUE SE A API KEY ESTÁ CONFIGURADA CORRETAMENTE NO ARQUIVO .ENV");
+      return "Erro de configuração: API Key não encontrada (verifique console).";
+    }
+
+    // Return the actual error message for debugging
+    return `Erro ao conectar: ${error.message || "Erro desconhecido"}`;
   }
 };
