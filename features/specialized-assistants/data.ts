@@ -14,9 +14,9 @@ export const assistants: Assistant[] = [
         title: 'Humanizar texto de IA',
         basePrompt: 'Reescreva o texto abaixo para soar 100% humano. Remova linguagem robótica, torne o fluxo natural, varie o ritmo das frases e preserve o significado original. Público-alvo: [perfil]. Tom: [tom]. Texto: [texto].',
         questions: [
+            { id: 'texto', question: 'Cole o texto ou anexe o arquivo que deseja humanizar.', placeholder: 'Texto gerado por IA...' },
             { id: 'perfil', question: 'Qual é o público-alvo?', placeholder: 'Ex: Jovens profissionais' },
-            { id: 'tom', question: 'Qual tom deseja?', placeholder: 'Ex: Descontraído e direto' },
-            { id: 'texto', question: 'Cole o texto.', placeholder: 'Texto gerado por IA...' }
+            { id: 'tom', question: 'Qual tom deseja?', placeholder: 'Ex: Descontraído e direto' }
         ]
     },
     {
@@ -32,8 +32,8 @@ export const assistants: Assistant[] = [
         title: 'Resumir documentos longos',
         basePrompt: 'Resuma o texto abaixo em até [topicos] tópicos claros. Destaque: decisões importantes, riscos, oportunidades e próximos passos. Não interprete além do conteúdo. Texto: [texto].',
         questions: [
-            { id: 'topicos', question: 'Quantos tópicos deseja?', placeholder: 'Ex: 5' },
-            { id: 'texto', question: 'Cole o texto.', placeholder: 'Cole o texto do documento aqui...' }
+            { id: 'texto', question: 'Cole o texto do documento aqui ou anexe o arquivo que deseja resumir.', placeholder: 'Cole o texto ou envie um arquivo...' },
+            { id: 'topicos', question: 'Quantos tópicos deseja no seu resumo? (Ex: 5 ou 10)', placeholder: 'Ex: 5' }
         ]
     },
     {
@@ -67,8 +67,8 @@ export const assistants: Assistant[] = [
         title: 'Ajustar tom de texto',
         basePrompt: 'Reescreva o texto abaixo ajustando exclusivamente o tom para: [tom]. Não altere a mensagem central nem acrescente informações. Texto: [texto].',
         questions: [
-            { id: 'tom', question: 'Qual tom deseja?', placeholder: 'Ex: Mais formal e corporativo' },
-            { id: 'texto', question: 'Cole o texto.', placeholder: 'Seu texto original...' }
+            { id: 'texto', question: 'Cole o texto ou anexe o arquivo que deseja ajustar.', placeholder: 'Seu texto original...' },
+            { id: 'tom', question: 'Qual tom deseja?', placeholder: 'Ex: Mais formal e corporativo' }
         ]
     },
     {

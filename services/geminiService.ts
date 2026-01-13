@@ -2,7 +2,7 @@ import { GoogleGenAI } from "@google/genai";
 
 export const sendMessageToKai = async (message: string): Promise<string> => {
   try {
-    const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+    const ai = new GoogleGenAI({ apiKey: process.env.API_KEY || import.meta.env.VITE_API_KEY || (import.meta as any).env?.API_KEY || '' });
     const response = await ai.models.generateContent({
       model: 'gemini-3-flash-preview',
       contents: message,
@@ -17,7 +17,9 @@ export const sendMessageToKai = async (message: string): Promise<string> => {
         
         Capacidades (Pro):
         - Automação de processos inteiros e conexão de sistemas (via agentes).
-        - Análise de dados estratégica.
+        - Análise de dados estratégica e leitura de documentos anexados.
+        
+        Instrução Importante: Sempre verifique se há blocos marcados como 'CONTEXTO DE DOCUMENTOS' na mensagem e use essas informações como fonte primária para resumos ou análises solicitadas.
         
         Responda em Português do Brasil. Mantenha as respostas concisas e orientadas à produtividade.`,
       }
